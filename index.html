@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Manoj Patadiya - Flutter Developer Portfolio">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manoj Patadiya | Flutter Developer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <style>
+    body {
+      background-color: #0A0E1A;
+      margin: 0;
+      padding: 0;
+    }
+    #loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #00D4FF;
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+<div id="loading">LOADING...</div>
+<script>
+  window.addEventListener('load', function(ev) {
+    console.log("Window loaded, starting Flutter loader...");
+    
+    _flutter.loader.loadEntrypoint({
+      serviceWorker: {
+        serviceWorkerVersion: null,
+      },
+      onEntrypointLoaded: function(engineInitializer) {
+        console.log("Entrypoint loaded, initializing engine...");
+        engineInitializer.initializeEngine().then(function(appRunner) {
+          console.log("Engine initialized, running app...");
+          document.getElementById('loading').style.display = 'none';
+          appRunner.runApp();
+        }).catch(function(e) {
+          console.error("Engine initialization failed:", e);
+        });
+      }
+    });
+  });
+</script>
+<script src="flutter.js" defer></script>
+</body>
+</html>
